@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  pdf-splitter:
+    build: .
+    container_name: pdf-splitter
+    ports:
+      - "5555:5555"
+    volumes:
+      - /data/pdf-splitter/token.json:/app/token.json
+      - pdf_splitter_job_data:/app/job_data
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_AUTH_TOKEN=${API_AUTH_TOKEN}
+      - AUTH_USERS_JSON=${AUTH_USERS_JSON}
+
+volumes:
+  pdf_splitter_job_data:
